@@ -2,12 +2,18 @@
   display: inline-block;
 
   ::ng-deep {
+    // The tabs sit on the picked color, so their labels and the open tab's
+    // underline take the ink the dialog works out for that color (contrastColor,
+    // the tab group's color): dark on a light color, white on a dark one. Never
+    // the page's tab ink, which follows the app's light or dark theme rather
+    // than the color under the tabs, and never a fixed white, which vanished
+    // on a light color.
     .mdc-tab__text-label {
-     color: #fff !important;
+      color: inherit !important;
     }
 
     .mdc-tab-indicator__content--underline {
-      border-color: #fff !important;
+      border-color: currentColor !important;
     }
 
     .header {
